@@ -11,7 +11,7 @@ model = joblib.load("loan_model.pkl")
 one_enc = joblib.load("ohe_encoder.pkl")
 feature_columns = joblib.load("feature_columns.pkl")
 # Uncomment if you trained with StandardScaler:
-# scaler = joblib.load("scaler.pkl")
+scaler = joblib.load("scaler.pkl")
 
 col1, col2 = st.columns(2)
 
@@ -75,7 +75,7 @@ if st.button("Predict Loan Approval", type="primary"):
     input_df = input_df.reindex(columns=feature_columns, fill_value=0)
 
     # Uncomment if you used StandardScaler:
-    # input_df = scaler.transform(input_df)
+    input_df = scaler.transform(input_df)
 
     prediction = model.predict(input_df)[0]
     if prediction == 1:
