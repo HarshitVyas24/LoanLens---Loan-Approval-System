@@ -40,7 +40,6 @@ with col2:
 if st.button("Predict Loan Approval", type="primary"):
     edu_encoded = 0 if education_level == "Graduate" else 1
 
-    # Numeric + engineered features matching your notebook
     num_data = pd.DataFrame([{
         "Applicant_Income": float(applicant_income),
         "Coapplicant_Income": float(coapplicant_income),
